@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Vakil — Indian Laws & Constitution for Every Citizen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070A10;--surface:#0F1420;--surface2:#121A2B;
+  --card:#0B0F18;--border:#1C2638;--border-mid:#2B3550;
+  --saffron:#F26419;--saf-h:#D4530D;--saf-soft:#201009;--saf-rim:#4B2B1B;
+  --green:#25C16F;--green-soft:#0E2A1A;--green-rim:#2B7A52;
+  --red:#DC2E0E;--red-soft:#2A0B0A;
+  --amber:#C97A08;--amber-soft:#231A09;
+  --blue:#3D7DFF;--blue-soft:#0E2036;
+  --purple:#8A63FF;--purple-soft:#22143A;
+  --ink:#F3F6FF;--ink2:#CBD4E6;--ink3:#9FB0CE;--ink4:#7E8CAA;--ink5:#667080;
+  --fh:'Bricolage Grotesque',Georgia,serif;
+  --fb:'Plus Jakarta Sans',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --red-rim:#4A1A17;--amber-rim:#4D3A1A;
+  --sh-sm:0 1px 3px rgba(0,0,0,.55);
+  --sh-md:0 4px 12px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.25);
+  --sh-lg:0 12px 36px rgba(0,0,0,.65),0 4px 10px rgba(0,0,0,.35);
+  --sh-xl:0 24px 64px rgba(0,0,0,.72),0 8px 20px rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink2);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font-family:var(--fb);border:none;outline:none;background:none;cursor:pointer}
+textarea{cursor:text}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleUp{from{opacity:0;transform:scale(.94) translateY(-5px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes shimmer{from{transform:translateX(-120%)}to{transform:translateX(200%)}}
+@keyframes scaleXIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes growIn{from{opacity:0;transform:scaleY(.94)}to{opacity:1;transform:scaleY(1)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}70%{transform:rotate(4deg)}}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.05s}.d2{transition-delay:.10s}.d3{transition-delay:.15s}
+.d4{transition-delay:.20s}.d5{transition-delay:.25s}.d6{transition-delay:.30s}
+
+/* ── NAV z-9000 ── */
+.nav{position:sticky;top:0;z-index:9000;background:rgba(7,10,16,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:62px;padding:0 clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;animation:fadeIn .4s ease both}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.logo-icon{width:36px;height:36px;background:var(--saffron);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 2px 10px rgba(242,100,25,.32);transition:transform .3s var(--ease),box-shadow .3s}
+.logo:hover .logo-icon{transform:rotate(-8deg) scale(1.1);box-shadow:0 4px 18px rgba(242,100,25,.45)}
+.logo-name{font-family:var(--fh);font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.04em}
+.logo-sub{font-size:9px;color:var(--ink4);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-link{padding:7px 14px;border-radius:100px;font-size:13px;font-weight:500;color:var(--ink3);transition:all .18s;cursor:pointer}
+.nav-link:hover{background:var(--surface);color:var(--ink)}
+.nav-link.active{background:var(--saf-soft);color:var(--saffron);border:1px solid var(--saf-rim)}
+.nav-right{display:flex;align-items:center;gap:8px}
+
+/* LANGUAGE DROPDOWN — z-9999 beats everything */
+.lang-wrap{position:relative}
+.lang-btn{padding:7px 14px;border-radius:100px;font-size:13px;font-weight:500;color:var(--ink3);border:1px solid var(--border);background:var(--card);display:flex;align-items:center;gap:6px;cursor:pointer;transition:all .18s;user-select:none}
+.lang-btn:hover,.lang-btn.open{border-color:var(--saf-rim);color:var(--saffron);background:var(--saf-soft)}
+.lang-chevron{transition:transform .2s var(--ease)}
+.lang-btn.open .lang-chevron{transform:rotate(180deg)}
+.lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1.5px solid var(--border-mid);border-radius:14px;box-shadow:var(--sh-xl);padding:6px;z-index:9999;display:none;min-width:160px;transform-origin:top right}
+.lang-menu.open{display:block;animation:scaleUp .18s var(--ease)}
+.lang-opt{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-radius:9px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .15s}
+.lang-opt:hover{background:var(--surface);color:var(--ink)}
+.lang-opt.sel{background:var(--saf-soft);color:var(--saffron)}
+.lang-opt .tick{display:none;font-size:11px;font-weight:800;color:var(--saffron)}
+.lang-opt.sel .tick{display:inline}
+
+.nav-cta{padding:8px 20px;border-radius:100px;background:var(--saffron);color:#fff;font-size:13px;font-weight:600;transition:all .2s var(--ease);box-shadow:0 3px 10px rgba(242,100,25,.25)}
+.nav-cta:hover{background:var(--saf-h);transform:translateY(-1px);box-shadow:0 8px 22px rgba(242,100,25,.35)}
+
+/* ── HERO ── */
+.hero{padding:clamp(56px,7vw,96px) clamp(16px,4vw,52px) clamp(44px,5vw,72px);text-align:center;position:relative;overflow:hidden}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(to right,rgba(43,53,80,.55) 1px,transparent 1px),linear-gradient(to bottom,rgba(43,53,80,.55) 1px,transparent 1px);background-size:40px 40px;mask-image:radial-gradient(ellipse 80% 60% at 50% 0,black,transparent 80%);pointer-events:none}
+.hero-glow{position:absolute;width:720px;height:340px;background:radial-gradient(ellipse,rgba(242,100,25,.07),transparent 70%);top:-70px;left:50%;transform:translateX(-50%);pointer-events:none}
+.hero-inner{position:relative;max-width:780px;margin:0 auto}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--saf-soft);border:1px solid var(--saf-rim);border-radius:100px;padding:6px 16px 6px 10px;font-size:12px;font-weight:600;color:var(--saffron);margin-bottom:28px;animation:fadeUp .6s var(--ease) .1s both,float 3.5s ease-in-out 1.2s infinite;letter-spacing:.01em}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--saffron);animation:pulse 2s ease-in-out infinite}
+.badge-pill{display:flex;align-items:center;gap:4px;background:rgba(242,100,25,.12);border-radius:100px;padding:3px 8px}
+.hero-h1{font-family:var(--fh);font-size:clamp(38px,5.8vw,70px);font-weight:800;color:var(--ink);line-height:1.07;letter-spacing:-.045em;margin-bottom:20px;animation:fadeUp .7s var(--ease) .2s both}
+.accent{color:var(--saffron);position:relative;display:inline-block}
+.accent::after{content:'';position:absolute;bottom:4px;left:0;right:0;height:5px;background:rgba(242,100,25,.2);border-radius:3px;transform:scaleX(0);transform-origin:left;animation:scaleXIn .9s var(--ease) .95s both}
+.hero-sub{font-size:clamp(14px,1.9vw,17px);color:var(--ink3);line-height:1.7;max-width:510px;margin:0 auto 36px;animation:fadeUp .6s var(--ease) .35s both}
+
+/* ── SEARCH — z-8500 container, z-9800 dropdown ── */
+.search-wrap{max-width:620px;margin:0 auto 14px;position:relative;z-index:8500;animation:fadeUp .6s var(--ease) .45s both}
+.search-box{background:var(--card);border:1.5px solid var(--border-mid);border-radius:20px;box-shadow:var(--sh-md);transition:border-color .2s,box-shadow .2s;position:relative}
+.search-box:focus-within{border-color:var(--saffron);box-shadow:0 0 0 4px rgba(242,100,25,.12),var(--sh-md)}
+.search-row{display:flex;align-items:center;padding:5px 5px 5px 18px;gap:8px}
+.s-icon{color:var(--ink4);flex-shrink:0;display:flex}
+.s-icon svg{width:17px;height:17px}
+.s-input{flex:1;font-size:14px;color:var(--ink);padding:12px 0}
+.s-input::placeholder{color:var(--ink5)}
+.s-clear{font-size:12px;color:var(--ink4);padding:5px 10px;border-radius:8px;display:none;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.s-clear.show{display:block}
+.s-clear:hover{background:var(--red-soft);color:var(--red)}
+.s-btn{background:var(--saffron);color:#fff;border-radius:14px;padding:10px 22px;font-size:14px;font-weight:600;transition:all .2s var(--ease);box-shadow:0 2px 8px rgba(242,100,25,.28);white-space:nowrap;flex-shrink:0}
+.s-btn:hover{background:var(--saf-h);transform:translateY(-1px);box-shadow:0 4px 14px rgba(242,100,25,.35)}
+
+/* DROPDOWN — highest z wins */
+.s-dd{position:absolute;top:calc(100% + 10px);left:0;right:0;background:var(--card);border:1.5px solid var(--border-mid);border-radius:18px;box-shadow:0 28px 60px rgba(24,21,15,.2),0 8px 18px rgba(24,21,15,.1);z-index:9800;display:none;overflow:hidden}
+.s-dd.open{display:block;animation:scaleUp .2s var(--ease)}
+.dd-sect{padding:8px}
+.dd-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink4);padding:4px 10px 8px}
+.dd-row{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:11px;cursor:pointer;transition:background .12s}
+.dd-row:hover{background:var(--surface)}
+.dd-ic{width:34px;height:34px;border-radius:9px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.dd-text strong{font-size:13px;font-weight:600;color:var(--ink);display:block;line-height:1.3}
+.dd-text span{font-size:11px;color:var(--ink4)}
+.dd-footer{padding:10px 14px 12px;border-top:1px solid var(--border);background:var(--blue-soft);display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--blue);line-height:1.55}
+.dd-footer strong{font-weight:700;display:block;margin-bottom:3px}
+.htag{background:var(--card);border:1px solid rgba(27,98,181,.2);border-radius:5px;padding:1px 7px;font-size:11px;font-weight:600;color:var(--ink2);display:inline-block;margin:1px 2px}
+
+/* HOW TO SEARCH BANNER */
+.howto{max-width:620px;margin:0 auto 18px;display:flex;align-items:flex-start;gap:12px;background:linear-gradient(135deg,var(--blue-soft),rgba(61,125,255,.10));border:1px solid rgba(61,125,255,.18);border-radius:14px;padding:12px 16px;text-align:left;animation:fadeUp .6s var(--ease) .52s both}
+.howto-title{font-size:13px;font-weight:700;color:var(--blue);margin-bottom:4px}
+.howto-body{font-size:12px;color:var(--ink3);line-height:1.65}
+
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:640px;margin:0 auto;animation:fadeUp .6s var(--ease) .58s both}
+.chip{padding:7px 15px;border-radius:100px;border:1.5px solid var(--border);font-size:12.5px;font-weight:500;color:var(--ink3);cursor:pointer;background:var(--card);transition:all .22s var(--ease);user-select:none}
+.chip:hover{border-color:var(--saffron);color:var(--saffron);background:var(--saf-soft);transform:translateY(-2px);box-shadow:0 4px 14px rgba(242,100,25,.14)}
+
+/* STATS */
+.stats-wrap{padding:0 clamp(16px,4vw,52px) 52px;max-width:1120px;margin:0 auto}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border-radius:18px;overflow:hidden;border:1px solid var(--border)}
+.stat{background:var(--card);padding:24px 28px;text-align:center;transition:background .2s;cursor:default}
+.stat:hover{background:var(--surface)}
+.stat-n{font-family:var(--fh);font-size:38px;font-weight:800;color:var(--ink);letter-spacing:-.04em;line-height:1}
+.stat-n .a{color:var(--saffron)}
+.stat-l{font-size:13px;color:var(--ink4);margin-top:5px}
+
+/* PROFILES */
+.profile-wrap{padding:0 clamp(16px,4vw,52px) 40px;max-width:1120px;margin:0 auto}
+.profile-bar{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px 20px;display:flex;align-items:center;gap:18px;box-shadow:var(--sh-sm);flex-wrap:wrap}
+.profile-lbl{font-size:12.5px;font-weight:600;color:var(--ink3);flex-shrink:0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.pill{display:flex;align-items:center;gap:6px;padding:7px 16px;border-radius:100px;font-size:13px;font-weight:500;color:var(--ink3);border:1.5px solid var(--border);background:var(--bg);cursor:pointer;transition:all .2s var(--ease);user-select:none}
+.pill.active{background:var(--saf-soft);border-color:var(--saf-rim);color:var(--saffron);font-weight:600;box-shadow:0 2px 8px rgba(242,100,25,.14)}
+.pill:hover:not(.active){border-color:var(--border-mid);color:var(--ink);background:var(--surface)}
+
+/* LAW GRID */
+.laws-wrap{padding:0 clamp(16px,4vw,52px) 80px;max-width:1120px;margin:0 auto}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.sec-title{font-family:var(--fh);font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.025em}
+.sec-count{font-size:13px;color:var(--ink4);background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:4px 12px}
+.law-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:13px}
+.law-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s var(--ease),box-shadow .25s,border-color .2s}
+.law-card::before{content:'';position:absolute;inset:0;background:var(--saf-soft);opacity:0;transition:opacity .2s;pointer-events:none;border-radius:inherit}
+.law-card:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:var(--saf-rim)}
+.law-card:hover::before{opacity:1}
+.law-card::after{content:'';position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-15deg);pointer-events:none}
+.law-card:hover::after{animation:shimmer .55s ease}
+.c-body{position:relative}
+.law-tag{display:inline-flex;font-size:10px;font-weight:700;padding:3px 9px;border-radius:6px;margin-bottom:11px;letter-spacing:.05em;text-transform:uppercase}
+.tag-o{background:#201009;color:#FF9B66;border:1px solid #4B2B1B}
+.tag-b{background:#0E2036;color:#7DB4FF;border:1px solid #2F4D7D}
+.tag-g{background:#0E2A1A;color:#48E59B;border:1px solid #2B7A52}
+.tag-p{background:#22143A;color:#B8A1FF;border:1px solid #3C2B6A}
+.tag-r{background:#2A0B0A;color:#FF6B6B;border:1px solid var(--red-rim)}
+.tag-t{background:#0E2B2A;color:#5AF3D0;border:1px solid #2E6A63}
+.tag-a{background:#231A09;color:#F7C46A;border:1px solid var(--amber-rim)}
+.tag-gr{background:#171A22;color:#D5D7DD;border:1px solid #2B3040}
+.law-name{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--ink);margin-bottom:7px;line-height:1.3;letter-spacing:-.015em}
+.law-desc{font-size:12.5px;color:var(--ink3);line-height:1.6}
+.law-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.law-min{font-size:11px;color:var(--ink5);font-weight:500}
+.law-arr{width:27px;height:27px;border-radius:50%;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;transition:all .2s var(--ease)}
+.law-card:hover .law-arr{background:var(--saffron);border-color:var(--saffron);transform:translateX(3px)}
+.law-arr svg{width:12px;height:12px;color:var(--ink3);transition:color .2s}
+.law-card:hover .law-arr svg{color:#fff}
+.no-res{grid-column:1/-1;text-align:center;padding:60px 20px}
+.no-res strong{display:block;font-family:var(--fh);font-size:17px;color:var(--ink);margin-bottom:8px}
+.no-res p{font-size:14px;color:var(--ink4)}
+
+/* ── CASE FAB — z-8000 ── */
+.case-fab{position:fixed;bottom:28px;right:28px;z-index:8000;display:flex;align-items:center;gap:9px;background:var(--saffron);color:#fff;border-radius:100px;padding:13px 22px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(242,100,25,.22);transition:all .25s var(--ease);border:none;animation:fadeUp .8s var(--ease) 1s both}
+.case-fab:hover{background:var(--saf-h);transform:translateY(-3px);box-shadow:0 14px 44px rgba(242,100,25,.38)}
+.fab-dot{width:8px;height:8px;border-radius:50%;background:#4ADE80;position:absolute;top:9px;right:16px;animation:pulse 2s infinite}
+.fab-icon{font-size:17px;animation:wiggle 2.5s ease-in-out 2s infinite}
+
+/* ── CASE MODAL — z-9100 ── */
+.modal-bg{position:fixed;inset:0;background:rgba(24,21,15,.56);backdrop-filter:blur(6px);z-index:9100;display:none;align-items:center;justify-content:center;padding:16px}
+.modal-bg.open{display:flex;animation:fadeIn .25s ease}
+.modal{background:var(--card);border-radius:24px;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;box-shadow:var(--sh-xl);animation:scaleUp .28s var(--ease)}
+.modal-hd{padding:22px 24px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:2}
+.modal-title{font-family:var(--fh);font-size:19px;font-weight:800;color:var(--ink);letter-spacing:-.03em;display:flex;align-items:center;gap:9px}
+.modal-title small{font-family:var(--fb);font-size:11px;font-weight:500;color:var(--ink4)}
+.modal-x{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--ink4);font-size:16px;cursor:pointer;transition:all .15s;flex-shrink:0}
+.modal-x:hover{background:var(--surface);color:var(--ink)}
+.modal-body{padding:20px 24px 28px}
+.modal-sub{font-size:13px;color:var(--ink3);margin-bottom:16px;line-height:1.65}
+.modal-sub strong{color:var(--ink)}
+.c-ta{width:100%;min-height:120px;padding:14px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;font-size:14px;color:var(--ink);resize:vertical;transition:border-color .2s,box-shadow .2s;line-height:1.65;margin-bottom:12px}
+.c-ta:focus{border-color:var(--saffron);box-shadow:0 0 0 4px rgba(242,100,25,.1);background:var(--card);outline:none}
+.c-ta::placeholder{color:var(--ink5)}
+.eg-lbl{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:8px}
+.eg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.eg-chip{padding:6px 13px;border-radius:100px;border:1.5px solid var(--border);font-size:12px;font-weight:500;color:var(--ink3);cursor:pointer;background:var(--bg);transition:all .18s}
+.eg-chip:hover{border-color:var(--saf-rim);color:var(--saffron);background:var(--saf-soft)}
+.c-submit{width:100%;padding:13px;background:var(--saffron);color:#fff;border-radius:14px;font-size:14px;font-weight:700;transition:all .2s var(--ease);box-shadow:0 3px 10px rgba(242,100,25,.3);display:flex;align-items:center;justify-content:center;gap:9px}
+.c-submit:hover:not(:disabled){background:var(--saf-h);transform:translateY(-1px)}
+.c-submit:disabled{opacity:.65;pointer-events:none}
+
+/* Case result cards */
+.c-result{margin-top:20px;display:none;animation:growIn .3s var(--ease);transform-origin:top}
+.c-result.show{display:block}
+.cr-hd{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--ink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.cr-hd::before{content:'';width:3px;height:18px;background:var(--saffron);border-radius:2px;flex-shrink:0}
+.cr-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-bottom:10px;font-size:13px;color:var(--ink2);line-height:1.72}
+.cr-card h4{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink4);margin-bottom:9px}
+.cr-card ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.cr-card li{display:flex;gap:9px;align-items:flex-start}
+.cr-card li::before{content:"▸";color:var(--saffron);font-size:10px;margin-top:4px;flex-shrink:0}
+.cr-card p{margin-bottom:0}
+.law-link{display:inline-flex;align-items:center;gap:4px;background:var(--saf-soft);border:1px solid var(--saf-rim);border-radius:8px;padding:2px 10px;font-size:12px;font-weight:600;color:var(--saffron);cursor:pointer;transition:all .15s;margin:2px 3px}
+.law-link:hover{background:var(--saffron);color:#fff}
+
+/* Case fight steps */
+.fight-step{display:flex;gap:12px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;transition:all .2s var(--ease)}
+.fight-step:hover{border-color:var(--saf-rim);transform:translateX(3px)}
+.fight-num{width:26px;height:26px;border-radius:50%;background:var(--saffron);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.fight-body strong{font-size:13px;font-weight:700;color:var(--ink);display:block;margin-bottom:2px}
+.fight-body span{font-size:12px;color:var(--ink3);line-height:1.55}
+
+/* ── LOADING — z-9500 ── */
+.loading{display:none;position:fixed;inset:0;background:rgba(7,10,16,.92);z-index:9500;align-items:center;justify-content:center;flex-direction:column;gap:20px;backdrop-filter:blur(10px)}
+.loading.on{display:flex;animation:fadeIn .3s ease}
+.spin{width:50px;height:50px;border:3px solid var(--border-mid);border-top-color:var(--saffron);border-radius:50%;animation:spin .75s linear infinite}
+.load-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px 36px;box-shadow:var(--sh-lg);min-width:300px}
+.load-title{font-family:var(--fh);font-size:18px;font-weight:700;color:var(--ink);margin-bottom:20px;text-align:center}
+.load-steps{display:flex;flex-direction:column;gap:9px}
+.ls{font-size:13px;color:var(--ink4);opacity:.38;transition:all .3s;display:flex;align-items:center;gap:9px}
+.ls.on{color:var(--ink);opacity:1;font-weight:500}
+.ls.done{color:var(--green);opacity:.8}
+.ls-dot{width:7px;height:7px;border-radius:50%;background:var(--ink5);transition:background .3s;flex-shrink:0}
+.ls.on .ls-dot{background:var(--saffron);animation:pulse 1s infinite}
+.ls.done .ls-dot{background:var(--green)}
+
+/* ── RESULTS PAGE ── */
+.results{display:none}
+.results.on{display:block;animation:fadeIn .35s ease}
+.res-hdr{background:rgba(7,10,16,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:14px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:62px;z-index:80}
+.res-back{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--ink3);padding:7px 14px;border-radius:100px;border:1px solid var(--border);background:var(--card);transition:all .18s}
+.res-back:hover{background:var(--surface);color:var(--ink)}
+.res-hm{flex:1;min-width:0}
+.res-tag-row{display:flex;align-items:center;gap:8px;margin-bottom:3px}
+.res-title{font-family:var(--fh);font-size:18px;font-weight:700;color:var(--ink);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-share{display:flex;align-items:center;gap:7px;padding:8px 18px;border-radius:100px;background:var(--saffron);color:#fff;font-size:13px;font-weight:600;transition:all .2s var(--ease);flex-shrink:0;box-shadow:0 2px 8px rgba(242,100,25,.22)}
+.res-share:hover{background:var(--saf-h);transform:translateY(-1px)}
+.res-body{padding:28px clamp(16px,4vw,52px);max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1fr 298px;gap:22px;align-items:start}
+.doc-panel{display:flex;flex-direction:column;gap:18px}
+.doc-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--sh-sm);animation:fadeUp .5s var(--ease) both}
+.dc-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);margin-bottom:13px}
+.impact{display:inline-flex;align-items:center;gap:7px;padding:5px 14px;border-radius:100px;font-size:12px;font-weight:600;margin-bottom:14px}
+.i-hi{background:var(--red-soft);color:var(--red);border:1px solid var(--red-rim)}
+.i-md{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber-rim)}
+.i-lo{background:var(--green-soft);color:var(--green);border:1px solid var(--green-rim)}
+
+/* AI content */
+.ai{font-size:13.5px;color:var(--ink2);line-height:1.8}
+.ai h3{font-family:var(--fh);font-size:15px;font-weight:700;color:var(--ink);margin:18px 0 9px;display:flex;align-items:center;gap:8px;letter-spacing:-.015em}
+.ai h3::before{content:'';width:3px;height:16px;background:var(--saffron);border-radius:2px;flex-shrink:0}
+.ai ul{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:14px}
+.ai li{display:flex;gap:9px;padding:9px 13px;background:var(--surface);border-radius:11px;border:1px solid var(--border);font-size:13px;line-height:1.6}
+.ai li::before{content:"▸";color:var(--saffron);font-size:10px;margin-top:4px;flex-shrink:0}
+.ai p{margin-bottom:13px}
+.ai strong{color:var(--ink);font-weight:600}
+.penalty-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.pen-card{background:var(--red-soft);border:1px solid var(--red-rim);border-radius:12px;padding:13px 15px}
+.pen-amt{font-family:var(--fh);font-size:20px;font-weight:800;color:var(--red);letter-spacing:-.03em;margin-bottom:4px}
+.pen-for{font-size:11px;color:#7A2010;line-height:1.4}
+.cursor::after{content:"▋";animation:pulse 1s infinite;color:var(--saffron);margin-left:2px}
+
+/* Checklist */
+.prog-row{display:flex;justify-content:space-between;font-size:12px;color:var(--ink4);margin-bottom:5px}
+.prog-track{height:5px;background:var(--surface2);border-radius:100px;overflow:hidden;margin-bottom:15px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--green),#34D98A);border-radius:100px;transition:width .4s var(--ease)}
+.checklist{display:flex;flex-direction:column;gap:9px}
+.ck{display:flex;align-items:flex-start;gap:11px;padding:12px 14px;background:var(--card);border:1px solid var(--border);border-radius:12px;cursor:pointer;transition:all .2s var(--ease)}
+.ck:hover{border-color:var(--border-mid);background:var(--surface);transform:translateX(2px)}
+.ck.done{opacity:.65}
+.ck-box{width:19px;height:19px;border-radius:5px;border:1.5px solid var(--border-mid);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s var(--ease)}
+.ck.done .ck-box{background:var(--green);border-color:var(--green)}
+.ck-box svg{width:10px;height:10px;color:#fff;display:none}
+.ck.done .ck-box svg{display:block}
+.ck-text{font-size:13px;color:var(--ink2);line-height:1.5}
+.ck.done .ck-text{text-decoration:line-through;color:var(--ink4)}
+.ck-sub{font-size:11px;color:var(--ink5);margin-top:2px}
+
+/* QA */
+.qa-input{width:100%;padding:12px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;font-size:13px;color:var(--ink);transition:border-color .2s,box-shadow .2s;margin-bottom:9px}
+.qa-input:focus{border-color:var(--saffron);box-shadow:0 0 0 3px rgba(242,100,25,.1);background:var(--card);outline:none}
+.qa-input::placeholder{color:var(--ink5)}
+.qa-btn{width:100%;padding:10px;background:var(--saffron);color:#fff;border-radius:10px;font-size:13px;font-weight:600;transition:all .2s var(--ease);margin-bottom:10px}
+.qa-btn:hover{background:var(--saf-h);transform:translateY(-1px)}
+.qa-sugs{display:flex;flex-direction:column;gap:5px}
+.qa-sug{font-size:12px;color:var(--ink3);padding:8px 12px;border-radius:9px;border:1px solid var(--border);cursor:pointer;background:var(--surface);transition:all .18s}
+.qa-sug:hover{color:var(--saffron);border-color:var(--saf-rim);background:var(--saf-soft)}
+.qa-ans{margin-top:12px;padding:16px;background:var(--surface);border-radius:12px;border:1px solid var(--border);font-size:13px;color:var(--ink2);line-height:1.75;display:none}
+.qa-ans.show{display:block;animation:slideDown .3s var(--ease)}
+
+/* Sidebar */
+.sidebar{display:flex;flex-direction:column;gap:14px;position:sticky;top:140px}
+.sb{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:17px;box-shadow:var(--sh-sm)}
+.sb-lbl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink4);margin-bottom:11px}
+.lpills{display:flex;flex-wrap:wrap;gap:6px}
+.lpill{padding:5px 12px;border-radius:100px;font-size:12px;font-weight:500;border:1.5px solid var(--border);color:var(--ink3);cursor:pointer;transition:all .18s}
+.lpill.active{background:var(--saf-soft);border-color:var(--saf-rim);color:var(--saffron)}
+.lpill:hover:not(.active){border-color:var(--border-mid);color:var(--ink)}
+.qf-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.qf-row:last-child{border-bottom:none}
+.qf-k{color:var(--ink4)}
+.qf-v{font-weight:600;color:var(--ink)}
+.shr-list{display:flex;flex-direction:column;gap:6px}
+.shr-btn{display:flex;align-items:center;gap:9px;padding:9px 13px;border-radius:10px;border:1px solid var(--border);font-size:13px;color:var(--ink2);cursor:pointer;background:transparent;transition:all .18s;width:100%;text-align:left}
+.shr-btn:hover{background:var(--surface);border-color:var(--border-mid)}
+.shr-btn svg{width:15px;height:15px;color:var(--ink4);flex-shrink:0}
+.rel-list{display:flex;flex-direction:column;gap:6px}
+.rel-item{font-size:12.5px;color:var(--ink3);padding:9px 12px;border-radius:10px;border:1px solid var(--border);cursor:pointer;background:var(--surface);transition:all .18s}
+.rel-item:hover{color:var(--saffron);border-color:var(--saf-rim);background:var(--saf-soft)}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:28px clamp(16px,4vw,52px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.footer-l{display:flex;align-items:center;gap:9px}
+.f-icon{width:26px;height:26px;background:var(--saffron);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px}
+.f-name{font-size:13px;font-weight:700;color:var(--ink)}
+.f-copy{font-size:12px;color:var(--ink4)}
+.footer-links{display:flex;gap:18px}
+.fl{font-size:12px;color:var(--ink4);cursor:pointer;transition:color .15s}
+.fl:hover{color:var(--saffron)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:12px;padding:12px 22px;font-size:13px;font-weight:500;z-index:9999;display:none;box-shadow:var(--sh-lg);white-space:nowrap}
+.toast.show{display:block;animation:fadeUp .3s var(--ease)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .res-body{grid-template-columns:1fr}
+  .sidebar{display:none}
+}
+@media(max-width:540px){
+  .law-grid{grid-template-columns:1fr}
+  .case-fab .fab-label{display:none}
+  .stats-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- LOADING -->
+<div class="loading" id="loading">
+  <div class="spin"></div>
+  <div class="load-card">
+    <div class="load-title">Analyzing with AI…</div>
+    <div class="load-steps">
+      <div class="ls on" id="ls1"><div class="ls-dot"></div><span>Reading the law</span></div>
+      <div class="ls" id="ls2"><div class="ls-dot"></div><span>Compressing tokens</span></div>
+      <div class="ls" id="ls3"><div class="ls-dot"></div><span>Extracting key rights</span></div>
+      <div class="ls" id="ls4"><div class="ls-dot"></div><span>Generating plain-language summary</span></div>
+      <div class="ls" id="ls5"><div class="ls-dot"></div><span>Personalizing for your profile</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="logo" onclick="showHome()">
+    <div class="logo-icon">⚖️</div>
+    <div>
+      <div class="logo-name">Vakil</div>
+      <div class="logo-sub">Indian Law Simplified</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active" id="navHome" onclick="showHome()">Home</div>
+    <div class="nav-link" onclick="scrollToLaws()">Browse laws</div>
+    <div class="nav-link" onclick="openCase()">Analyze my case</div>
+    <div class="nav-link" onclick="chipSearch('fundamental rights')">My rights</div>
+  </div>
+  <div class="nav-right">
+    <!-- Language -->
+    <div class="lang-wrap" id="langWrap">
+      <button class="lang-btn" id="langBtn" onclick="toggleLang(event)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        <span id="langLabel">EN</span>
+        <svg class="lang-chevron" width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lang-menu" id="langMenu">
+        <div class="lang-opt sel" data-code="EN" onclick="pickLang('EN',this)">English <span class="tick">✓</span></div>
+        <div class="lang-opt" data-code="HI" onclick="pickLang('HI',this)">हिंदी <span class="tick">✓</span></div>
+        <div class="lang-opt" data-code="MR" onclick="pickLang('MR',this)">मराठी <span class="tick">✓</span></div>
+        <div class="lang-opt" data-code="TA" onclick="pickLang('TA',this)">தமிழ் <span class="tick">✓</span></div>
+        <div class="lang-opt" data-code="BN" onclick="pickLang('BN',this)">বাংলা <span class="tick">✓</span></div>
+        <div class="lang-opt" data-code="TE" onclick="pickLang('TE',this)">తెలుగు <span class="tick">✓</span></div>
+        <div class="lang-opt" data-code="GU" onclick="pickLang('GU',this)">ગુજ <span class="tick">✓</span></div>
+      </div>
+    </div>
+    <button class="nav-cta" onclick="openCase()">Analyze my case →</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="homePage">
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="badge-pill"><div class="badge-dot"></div><span>Live</span></div>
+      India's complete AI legal guide — free forever
+    </div>
+    <h1 class="hero-h1">Justice at your<br><span class="accent">fingertips</span></h1>
+    <p class="hero-sub">Every Indian law explained in plain language.<br>Search any act, article or right — no law degree needed.</p>
+
+    <!-- SEARCH -->
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-box">
+        <div class="search-row">
+          <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+          <input class="s-input" id="sInput"
+            placeholder="Search any law, Article no., or describe your situation…"
+            autocomplete="off"
+            oninput="onSInput(this.value)"
+            onfocus="onSFocus()"
+            onkeydown="if(event.key==='Enter')doSearch()"
+          />
+          <button class="s-clear" id="sClear" onclick="clearSearch()">✕ Clear</button>
+          <button class="s-btn" onclick="doSearch()">Search →</button>
+        </div>
+      </div>
+      <div class="s-dd" id="sDD">
+        <div class="dd-sect">
+          <div class="dd-lbl" id="ddLbl">Popular laws</div>
+          <div id="ddItems"></div>
+        </div>
+        <div class="dd-footer">
+          <span style="font-size:17px;flex-shrink:0">💡</span>
+          <div>
+            <strong>How to search Vakil</strong>
+            Try: <span class="htag">RTI</span> <span class="htag">worker rights</span> <span class="htag">salary not paid</span> <span class="htag">Article 21</span> — or use <strong>Analyze my case</strong> for full AI advice
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW TO SEARCH BANNER -->
+    <div class="howto">
+      <span style="font-size:20px;flex-shrink:0;margin-top:1px">🔍</span>
+      <div>
+        <div class="howto-title">4 ways to use Vakil</div>
+        <div class="howto-body">
+          <span class="htag">Law name</span> "RTI", "POCSO", "EPF" &nbsp;·&nbsp;
+          <span class="htag">Topic</span> "data privacy", "crop insurance" &nbsp;·&nbsp;
+          <span class="htag">Situation</span> "employer not paying salary", "police arrested me" &nbsp;·&nbsp;
+          <span class="htag">Article no.</span> "Article 21", "Section 420"
+          — or click <strong style="color:var(--saffron)">Analyze my case →</strong> for instant AI legal advice
+        </div>
+      </div>
+    </div>
+
+    <div class="chips" id="chipsRow"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-wrap reveal">
+  <div class="stats-grid">
+    <div class="stat"><div class="stat-n" id="statCount">—</div><div class="stat-l">Laws in database</div></div>
+    <div class="stat"><div class="stat-n" style="color:var(--saffron)">7</div><div class="stat-l">Indian languages</div></div>
+    <div class="stat"><div class="stat-n">395<span class="a">+</span></div><div class="stat-l">Constitutional articles</div></div>
+    <div class="stat"><div class="stat-n">60<span class="a">s</span></div><div class="stat-l">Average read time</div></div>
+  </div>
+</div>
+
+<!-- PROFILES -->
+<div class="profile-wrap">
+  <div class="profile-bar reveal">
+    <span class="profile-lbl">Show laws for:</span>
+    <div class="pills" id="pills"></div>
+  </div>
+</div>
+
+<!-- LAW GRID -->
+<div class="laws-wrap" id="lawsWrap">
+  <div class="sec-hdr">
+    <h2 class="sec-title" id="secTitle">All Laws</h2>
+    <span class="sec-count" id="secCount">Loading…</span>
+  </div>
+  <div class="law-grid" id="lawGrid"></div>
+</div>
+
+<footer class="footer">
+  <div class="footer-l">
+    <div class="f-icon">⚖️</div>
+    <span class="f-name">Vakil</span>
+    <span class="f-copy">· Justice for every Indian</span>
+  </div>
+  <div class="footer-links">
+    <span class="fl" onclick="toast('Vakil — AI-powered Indian legal guide. Free for every citizen.',3000)">About</span>
+    <span class="fl" onclick="scrollToLaws()">All laws</span>
+    <span class="fl" onclick="openCase()">Case analyzer</span>
+  </div>
+</footer>
+</div><!-- /homePage -->
+
+<!-- RESULTS PAGE -->
+<div class="results" id="results">
+  <div class="res-hdr">
+    <button class="res-back" onclick="showHome()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back
+    </button>
+    <div class="res-hm">
+      <div class="res-tag-row">
+        <span class="law-tag" id="rTag">—</span>
+        <span style="font-size:11px;color:var(--ink4)" id="rMeta">—</span>
+      </div>
+      <div class="res-title" id="rTitle">—</div>
+    </div>
+    <button class="res-share" onclick="shareLink()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share
+    </button>
+  </div>
+  <div class="res-body">
+    <div class="doc-panel">
+      <div class="doc-card" style="animation-delay:.04s">
+        <div class="dc-lbl">AI Summary — personalized for your profile</div>
+        <div id="impactBadge" class="impact i-hi">Analyzing…</div>
+        <div class="ai" id="aiSummary"><span class="cursor" style="color:var(--ink4);font-size:13px">Generating</span></div>
+      </div>
+      <div class="doc-card" style="animation-delay:.1s">
+        <div class="dc-lbl">Action checklist</div>
+        <div class="prog-row"><span id="pLbl">0 of 0 completed</span><span id="pPct">0%</span></div>
+        <div class="prog-track"><div class="prog-fill" id="pFill" style="width:0%"></div></div>
+        <div class="checklist" id="ckList"></div>
+      </div>
+      <div class="doc-card" style="animation-delay:.16s">
+        <div class="dc-lbl">Ask a follow-up question</div>
+        <input class="qa-input" id="qaInput" placeholder="e.g. What if my employer refuses to comply?" onkeydown="if(event.key==='Enter')doQA()"/>
+        <button class="qa-btn" onclick="doQA()">Ask AI →</button>
+        <div class="qa-sugs" id="qaSugs"></div>
+        <div class="qa-ans" id="qaAns"></div>
+      </div>
+    </div>
+    <div class="sidebar">
+      <div class="sb">
+        <div class="sb-lbl">Language</div>
+        <div class="lpills" id="lpills">
+          <div class="lpill active" data-code="EN" onclick="sbLang('EN',this)">English</div>
+          <div class="lpill" data-code="HI" onclick="sbLang('HI',this)">हिंदी</div>
+          <div class="lpill" data-code="MR" onclick="sbLang('MR',this)">मराठी</div>
+          <div class="lpill" data-code="TA" onclick="sbLang('TA',this)">தமிழ்</div>
+          <div class="lpill" data-code="BN" onclick="sbLang('BN',this)">বাংলা</div>
+          <div class="lpill" data-code="TE" onclick="sbLang('TE',this)">తెలుగు</div>
+          <div class="lpill" data-code="GU" onclick="sbLang('GU',this)">ગુજ</div>
+        </div>
+      </div>
+      <div class="sb">
+        <div class="sb-lbl">Quick facts</div>
+        <div id="qFacts"></div>
+      </div>
+      <div class="sb">
+        <div class="sb-lbl">Share</div>
+        <div class="shr-list">
+          <button class="shr-btn" onclick="shareWA()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Share on WhatsApp</button>
+          <button class="shr-btn" onclick="shareX()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>Share on X / Twitter</button>
+          <button class="shr-btn" onclick="shareLink()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"/></svg>Copy link</button>
+          <button class="shr-btn" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Download PDF</button>
+        </div>
+      </div>
+      <div class="sb">
+        <div class="sb-lbl">Related laws</div>
+        <div class="rel-list" id="relList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CASE FAB -->
+<button class="case-fab" onclick="openCase()" id="caseFab">
+  <div class="fab-dot"></div>
+  <span class="fab-icon">🏛️</span>
+  <span class="fab-label">Analyze my case</span>
+</button>
+
+<!-- CASE MODAL -->
+<div class="modal-bg" id="caseModal" onclick="if(event.target===this)closeCase()">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">🏛️ AI Case Analyzer <small>Powered by Claude</small></div>
+      <div class="modal-x" onclick="closeCase()">✕</div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-sub">Describe your situation in plain language. Vakil's AI will identify <strong>which laws, articles and sections apply</strong>, explain your rights, and show you exactly how to fight your case.</p>
+      <textarea class="c-ta" id="caseTA" placeholder="e.g. My employer hasn't paid salary for 3 months. I work in a private company, HR isn't responding. What are my legal options?"></textarea>
+      <div class="eg-lbl">Quick examples</div>
+      <div class="eg-chips" id="egChips"></div>
+      <button class="c-submit" id="cSubmit" onclick="analyzeCase()">⚖️ Analyze my case with AI</button>
+      <div class="c-result" id="cResult"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════
+   VAKIL — DATA
+══════════════════════════ */
+const LAWS = [
+  // CONSTITUTIONAL
+  {id:'const-fundamental',tag:'CONSTITUTION',tc:'tag-p',name:'Fundamental Rights (Articles 12–35)',desc:'Right to equality, freedom, against exploitation, religion, culture, education & constitutional remedies.',min:'GoI · 1950',year:'1950',profiles:['all'],cat:'constitutional',kw:['rights','fundamental','equality','freedom','constitution','article 14','article 19','article 21','article 32','article 22']},
+  {id:'const-dpsp',tag:'CONSTITUTION',tc:'tag-p',name:'Directive Principles of State Policy (Art 36–51)',desc:'Articles 36–51 guiding state policy on social justice, living wage, education, environment and more.',min:'GoI · 1950',year:'1950',profiles:['all'],cat:'constitutional',kw:['directive','dpsp','welfare','social justice','article 39','article 45']},
+  {id:'const-amendment',tag:'CONSTITUTION',tc:'tag-p',name:'Constitutional Amendments (1st–106th)',desc:'All 106 amendments from land reforms (1st) to OBC reservation in education (106th, 2023).',min:'GoI · 2023',year:'2023',profiles:['all','legal'],cat:'constitutional',kw:['amendment','constitutional change']},
+  {id:'const-duties',tag:'CONSTITUTION',tc:'tag-p',name:'Fundamental Duties (Article 51A)',desc:'11 duties of every Indian citizen — environmental protection, scientific temper, national integrity.',min:'GoI · 1976',year:'1976',profiles:['all'],cat:'constitutional',kw:['fundamental duties','51a','citizen duty']},
+  // DIGITAL
+  {id:'dpdp',tag:'DPDP 2023',tc:'tag-o',name:'Digital Personal Data Protection Act',desc:'Your rights over personal data, consent rules, company obligations and penalties up to ₹250 crore.',min:'MeitY · 2023',year:'2023',profiles:['all','student','salaried','business'],cat:'digital',kw:['data','privacy','digital','personal data','whatsapp','social media','dpdp','data breach','leaked data']},
+  {id:'it-act',tag:'IT ACT 2000',tc:'tag-o',name:'Information Technology Act 2000',desc:'Governs cyber crimes, digital signatures, e-commerce, hacking penalties and online fraud.',min:'MeitY · 2000',year:'2000',profiles:['all','student','business','legal'],cat:'digital',kw:['cyber crime','hacking','it act','digital signature','online fraud','section 66','cyber bullying']},
+  {id:'telecom',tag:'TELE 2023',tc:'tag-b',name:'Telecommunications Act 2023',desc:'Spectrum, licensing, interception powers, surveillance rules and citizen rights in telecom.',min:'DoT · 2023',year:'2023',profiles:['all','business','legal'],cat:'digital',kw:['telecom','phone','surveillance','spectrum','sim','internet']},
+  // LABOUR
+  {id:'labour-wage',tag:'LABOUR CODE',tc:'tag-t',name:'Code on Wages 2019',desc:'Minimum wages, timely payment, bonus rules and equal pay for equal work across all sectors.',min:'MoLE · 2019',year:'2019',profiles:['salaried','farmer','labour','all'],cat:'labour',kw:['wages','salary','minimum wage','bonus','payment','worker','unpaid salary','salary not paid','boss not paying','delayed salary']},
+  {id:'labour-social',tag:'LABOUR CODE',tc:'tag-t',name:'Code on Social Security 2020',desc:'PF, ESI, gratuity, maternity benefit and pension rules — all consolidated.',min:'MoLE · 2020',year:'2020',profiles:['salaried','labour'],cat:'labour',kw:['pf','provident fund','esi','gratuity','maternity','pension','social security']},
+  {id:'labour-ir',tag:'LABOUR CODE',tc:'tag-t',name:'Industrial Relations Code 2020',desc:'Trade union rights, strike rules, layoffs, retrenchment and industrial dispute resolution.',min:'MoLE · 2020',year:'2020',profiles:['salaried','labour','business'],cat:'labour',kw:['trade union','strike','layoff','retrenchment','industrial dispute','termination','fired','dismissed']},
+  {id:'labour-osh',tag:'LABOUR CODE',tc:'tag-t',name:'Occupational Safety, Health & Working Conditions Code',desc:'Working hours, safety standards, women night shift rights and hazardous work regulations.',min:'MoLE · 2020',year:'2020',profiles:['salaried','labour','farmer'],cat:'labour',kw:['safety','health','working hours','hazardous','overtime','workplace accident','injury at work']},
+  {id:'maternity',tag:'MATERNITY 2017',tc:'tag-t',name:'Maternity Benefit Amendment Act 2017',desc:'26 weeks paid maternity leave, creche facility, work from home option for new mothers.',min:'MoLE · 2017',year:'2017',profiles:['salaried','labour'],cat:'labour',kw:['maternity','pregnancy','leave','mother','creche','26 weeks']},
+  {id:'epf',tag:'EPF 1952',tc:'tag-t',name:"Employees' Provident Fund Act",desc:'PF contribution rates, UAN, withdrawal rules, pension scheme (EPS) and employer obligations.',min:'MoLE · 1952',year:'1952',profiles:['salaried','labour'],cat:'labour',kw:['pf','epf','provident fund','uan','pension','eps','withdrawal','employer not depositing pf']},
+  {id:'payment-gratuity',tag:'GRATUITY',tc:'tag-t',name:'Payment of Gratuity Act 1972',desc:'Eligibility after 5 years, calculation formula, employer obligations and maximum cap of ₹20 lakh.',min:'MoLE · 1972',year:'1972',profiles:['salaried','labour'],cat:'labour',kw:['gratuity','5 years','service','retirement','terminal benefit']},
+  {id:'sexual-harassment',tag:'POSH 2013',tc:'tag-r',name:'Prevention of Sexual Harassment at Workplace',desc:'ICC constitution, complaint process, inquiry timeline, employer obligations and penalties.',min:'MoWCD · 2013',year:'2013',profiles:['salaried','student','all'],cat:'protection',kw:['sexual harassment','posh','icc','workplace','complaint','women safety','harassment at work']},
+  // AGRICULTURE
+  {id:'forest',tag:'FOREST 2023',tc:'tag-g',name:'Forest Conservation Amendment Act 2023',desc:'Forest land diversion, tribal rights, border area exemptions and afforestation rules.',min:'MoEF · 2023',year:'2023',profiles:['farmer','tribal'],cat:'agriculture',kw:['forest','tribal','land','jungle','wildlife']},
+  {id:'fra',tag:'FRA 2006',tc:'tag-g',name:'Forest Rights Act (Scheduled Tribes)',desc:'Recognition of forest rights of tribals and traditional forest dwellers — land, livelihood, resources.',min:'MoTA · 2006',year:'2006',profiles:['farmer','tribal'],cat:'agriculture',kw:['tribal','forest rights','adivasi','scheduled tribe','land rights','jungle zameen']},
+  {id:'pmfby',tag:'PMFBY',tc:'tag-g',name:'PM Fasal Bima Yojana — Crop Insurance',desc:'Crop loss insurance for farmers, premium rates, claim process and eligible crops.',min:'MoAFW · 2016',year:'2016',profiles:['farmer'],cat:'agriculture',kw:['crop insurance','fasal bima','kharif','rabi','crop loss','farmer insurance','flood','drought']},
+  {id:'land-acquisition',tag:'LARR 2013',tc:'tag-g',name:'Land Acquisition Act (LARR) 2013',desc:'Compensation rules, social impact assessment and rehabilitation rights when land is acquired by govt.',min:'MoRD · 2013',year:'2013',profiles:['farmer','tribal','all'],cat:'agriculture',kw:['land acquisition','compensation','rehabilitation','resettlement','government acquiring land','takeover']},
+  {id:'pm-kisan',tag:'PM-KISAN',tc:'tag-g',name:'PM-KISAN Samman Nidhi Scheme',desc:'₹6,000 annual income support to farmer families — eligibility, registration and payment rules.',min:'MoAFW · 2019',year:'2019',profiles:['farmer'],cat:'agriculture',kw:['pm kisan','kisan samman','farmer income','6000','direct benefit']},
+  // EDUCATION
+  {id:'rte',tag:'RTE 2009',tc:'tag-b',name:'Right to Education Act 2009',desc:'Free and compulsory education for children 6–14, no detention policy, 25% reservation in private schools.',min:'MoE · 2009',year:'2009',profiles:['student','all'],cat:'education',kw:['education','school','rte','free education','child','admission','6 to 14']},
+  {id:'nep',tag:'NEP 2020',tc:'tag-b',name:'National Education Policy 2020',desc:'New curriculum framework, multiple entry-exit in degrees, academic bank of credits, vocational education.',min:'MoE · 2020',year:'2020',profiles:['student'],cat:'education',kw:['nep','education policy','curriculum','degree','university','college','abc']},
+  {id:'ugc',tag:'UGC REGS',tc:'tag-b',name:'UGC Regulations — Higher Education Rights',desc:'Student rights in universities, anti-ragging rules, grievance redressal, scholarship norms.',min:'UGC · 2023',year:'2023',profiles:['student'],cat:'education',kw:['ugc','university','college','ragging','scholarship','degree','hostel','fees charged illegally','college refund']},
+  {id:'pocso',tag:'POCSO 2012',tc:'tag-r',name:'Protection of Children from Sexual Offences',desc:'Sexual offence categories, mandatory reporting duty, child-friendly court procedures and penalties.',min:'MoWCD · 2012',year:'2012',profiles:['student','all'],cat:'protection',kw:['pocso','child protection','sexual offence','minor','school safety','child abuse']},
+  {id:'student-loan',tag:'EDU LOAN',tc:'tag-b',name:'Education Loan Scheme & IBA Guidelines',desc:'Loan eligibility, moratorium period, interest subsidy for economically weaker students, repayment rules.',min:'MoF · RBI',year:'2023',profiles:['student'],cat:'education',kw:['education loan','student loan','interest','iba','repayment','subsidy']},
+  // BUSINESS
+  {id:'startup',tag:'STARTUP INDIA',tc:'tag-a',name:'Startup India — Tax & Compliance Benefits',desc:'3-year tax holiday, self-certification under 9 labour laws, fast-track IP filing and fund support.',min:'DPIIT · 2016',year:'2016',profiles:['business'],cat:'business',kw:['startup','tax holiday','dpiit','incorporation','funding']},
+  {id:'msme',tag:'MSMED 2006',tc:'tag-a',name:'MSME Development Act & UDYAM Registration',desc:'MSME definition, Udyam registration, delayed payment protection (45-day rule) and procurement quota.',min:'MoMSME · 2006',year:'2006',profiles:['business','farmer'],cat:'business',kw:['msme','small business','udyam','delayed payment','procurement']},
+  {id:'gst',tag:'GST',tc:'tag-a',name:'GST — Complete Guide for Businesses',desc:'Registration threshold, filing schedule, input tax credit, e-invoicing rules and composition scheme.',min:'MoF · 2017',year:'2017',profiles:['business','salaried'],cat:'business',kw:['gst','tax','input credit','invoice','filing','return','composition']},
+  {id:'companies-act',tag:'CA 2013',tc:'tag-a',name:'Companies Act 2013 — Key Provisions',desc:'Director duties, shareholder rights, CSR obligations, auditor independence and insolvency triggers.',min:'MCA · 2013',year:'2013',profiles:['business','legal'],cat:'business',kw:['companies act','director','shareholder','csr','company','incorporation','board']},
+  {id:'ibc',tag:'IBC 2016',tc:'tag-r',name:'Insolvency & Bankruptcy Code 2016',desc:'Corporate insolvency process, personal insolvency, liquidation timelines and creditor rights.',min:'MCA · 2016',year:'2016',profiles:['business','legal'],cat:'business',kw:['insolvency','bankruptcy','ibc','creditor','liquidation','nclt']},
+  {id:'consumer',tag:'CPA 2019',tc:'tag-o',name:'Consumer Protection Act 2019',desc:'Unfair trade practices, product liability, e-commerce complaints, CCPA powers and compensation.',min:'MoCA · 2019',year:'2019',profiles:['all','business','student','salaried'],cat:'consumer',kw:['consumer','complaint','refund','unfair trade','product liability','ecommerce','online shopping','fraud','defective product','fake product']},
+  {id:'income-tax',tag:'INCOME TAX',tc:'tag-b',name:'Income Tax Act 1961 — Citizen Guide',desc:'Tax slabs, deductions under 80C/80D, new vs old regime, TDS rules and ITR filing.',min:'MoF · 2024',year:'2024',profiles:['salaried','business','all'],cat:'finance',kw:['income tax','itr','80c','tds','deduction','tax slab','refund','filing']},
+  {id:'trademark',tag:'TRADEMARK',tc:'tag-a',name:'Trade Marks Act — IP Protection',desc:'Brand registration, infringement remedies, passing off doctrine and well-known mark protection.',min:'DPIIT · 1999',year:'1999',profiles:['business','student'],cat:'business',kw:['trademark','brand','ip','copyright','patent','intellectual property']},
+  // CRIMINAL / LEGAL
+  {id:'crpc',tag:'BNSS 2023',tc:'tag-gr',name:'Bharatiya Nagarik Suraksha Sanhita (New CrPC)',desc:'New criminal procedure code — arrest rights, bail provisions, 60-day custody limit, trial timelines.',min:'MHA · 2023',year:'2023',profiles:['legal','all'],cat:'criminal',kw:['crpc','criminal procedure','arrest','bail','trial','bnss','police','fir','custody','arrested','arrested without warrant','police harassment']},
+  {id:'bns',tag:'BNS 2023',tc:'tag-gr',name:'Bharatiya Nyaya Sanhita (New IPC)',desc:'New criminal code replacing IPC — revised offences, sentences, organised crime, terrorism provisions.',min:'MHA · 2023',year:'2023',profiles:['legal','all'],cat:'criminal',kw:['ipc','bns','criminal code','offence','punishment','penal code','section 302','murder','fraud','cheating']},
+  {id:'bsa',tag:'BSA 2023',tc:'tag-gr',name:'Bharatiya Sakshya Adhiniyam (New Evidence Act)',desc:'New evidence law — electronic records, primary evidence, confessions and witness protection.',min:'MHA · 2023',year:'2023',profiles:['legal'],cat:'criminal',kw:['evidence','bsa','digital evidence','confession','witness','court']},
+  {id:'rti',tag:'RTI 2005',tc:'tag-p',name:'Right to Information Act 2005',desc:'Filing RTI, response timelines (30 days), appeals to CIC/SIC and exempt information categories.',min:'DoPT · 2005',year:'2005',profiles:['all','legal','salaried'],cat:'citizen',kw:['rti','right to information','government','transparency','application','cic','sic']},
+  {id:'domestic-violence',tag:'PWDVA 2005',tc:'tag-r',name:'Protection of Women from Domestic Violence',desc:'Protection orders, residence rights, monetary relief and custody rights for women facing abuse.',min:'MoWCD · 2005',year:'2005',profiles:['all','salaried'],cat:'protection',kw:['domestic violence','women','protection','abuse','shelter','safety','husband','family violence']},
+  {id:'sc-st',tag:'SC/ST ACT',tc:'tag-p',name:'SC/ST Prevention of Atrocities Act',desc:'Offences against Dalits and tribals, special courts, victim compensation and stringent bail conditions.',min:'MoSJE · 1989',year:'1989',profiles:['all','farmer','labour'],cat:'protection',kw:['sc','st','dalit','atrocities','caste','discrimination','tribal','scheduled caste']},
+  {id:'pwd',tag:'RPWD 2016',tc:'tag-p',name:'Rights of Persons with Disabilities Act',desc:'4% reservation in govt jobs, education rights, accessibility mandate and grievance officer rules.',min:'MoSJE · 2016',year:'2016',profiles:['all','student','salaried'],cat:'protection',kw:['disability','pwd','handicap','reservation','accessibility','blind','deaf','divyang']},
+  {id:'tenancy',tag:'TENANCY',tc:'tag-b',name:'Model Tenancy Act 2021',desc:'Rental agreement rules, landlord-tenant rights, security deposit cap (2 months), eviction procedures.',min:'MoHUA · 2021',year:'2021',profiles:['all','salaried','student'],cat:'civil',kw:['rent','tenant','landlord','security deposit','eviction','rental','flat','house','landlord not returning deposit']},
+  {id:'motor-vehicles',tag:'MV ACT 2019',tc:'tag-b',name:'Motor Vehicles Act 2019',desc:'Traffic penalties, accident compensation, hit-and-run rules, driving licence and insurance obligations.',min:'MoRTH · 2019',year:'2019',profiles:['all'],cat:'civil',kw:['accident','vehicle','traffic','hit and run','insurance','licence','challan','fine','road accident']},
+  {id:'environment',tag:'EPA 1986',tc:'tag-g',name:'Environment Protection Act + NGT',desc:'Pollution standards, NGT jurisdiction, green clearances, polluter-pays principle and penalties.',min:'MoEF · 1986',year:'1986',profiles:['all','farmer','business'],cat:'environment',kw:['environment','pollution','ngt','green clearance','factory','noise pollution']},
+  {id:'narcotic',tag:'NDPS 1985',tc:'tag-r',name:'Narcotic Drugs & Psychotropic Substances Act',desc:'Drug offence categories, bail restrictions, quantity thresholds and medical cannabis provisions.',min:'MHA · 1985',year:'1985',profiles:['legal','all'],cat:'criminal',kw:['drugs','ndps','narcotic','bail','quantity','possession']},
+  {id:'caa',tag:'CAA 2024',tc:'tag-r',name:'Citizenship Amendment Rules 2024',desc:'Eligibility criteria, documents required, application portal and exclusions for NE states.',min:'MHA · 2024',year:'2024',profiles:['all','legal'],cat:'citizen',kw:['citizenship','caa','immigrant','afghanistan','bangladesh','pakistan']},
+  {id:'reservation',tag:'RESERVATION',tc:'tag-p',name:'SC/ST & OBC Reservation (Art 15, 16, 330, 332)',desc:'Reservation in education, government jobs and political representation for SC/ST/OBC communities.',min:'GoI',year:'1950',profiles:['tribal','all'],cat:'constitutional',kw:['reservation','sc','st','obc','quota','government job','college admission']},
+];
+
+const PROFILES = [
+  {id:'all',      label:'🌐 All Laws',         title:'All Laws'},
+  {id:'student',  label:'🎓 Student',           title:'Student Laws'},
+  {id:'farmer',   label:'👨‍🌾 Farmer',            title:'Farmer & Agriculture Laws'},
+  {id:'salaried', label:'💼 Salaried Employee', title:'Employment & Salaried Laws'},
+  {id:'business', label:'🏪 Business Owner',    title:'Business & Startup Laws'},
+  {id:'labour',   label:'🔧 Labour / Worker',   title:'Labour & Worker Rights'},
+  {id:'legal',    label:'⚖️ Legal Professional',title:'Legal & Court Laws'},
+  {id:'tribal',   label:'🌿 Tribal / Adivasi',  title:'Tribal & Forest Rights'},
+];
+
+const CHIPS_DATA = [
+  {l:'🔒 Data privacy', q:'data privacy'},
+  {l:'🌿 Forest rights', q:'forest rights'},
+  {l:'💰 Income tax', q:'income tax'},
+  {l:'👷 Worker rights', q:'worker rights'},
+  {l:'📚 Education', q:'education'},
+  {l:'🏠 Tenant rights', q:'rent'},
+  {l:'⚖️ Fundamental rights', q:'fundamental rights'},
+  {l:'🏪 Startup', q:'startup'},
+  {l:'📱 Cyber crime', q:'cyber crime'},
+  {l:'🚗 Accident', q:'accident'},
+];
+
+const CASE_EGS = [
+  'Employer not paid salary for 3 months',
+  'Police arrested me without a warrant',
+  'Landlord refusing to return security deposit',
+  'Workplace sexual harassment — HR not acting',
+  'Received fake product online, want refund',
+  'Government acquiring my farmland',
+  'College charging illegal extra fees',
+  'My personal data was leaked by an app',
+];
+
+const LANG_LABELS = {EN:'EN',HI:'हिंदी',MR:'मराठी',TA:'தமிழ்',BN:'বাংলা',TE:'తెలుగు',GU:'ગુજ'};
+const LANG_NAMES  = {EN:'English',HI:'Hindi',MR:'Marathi',TA:'Tamil',BN:'Bengali',TE:'Telugu',GU:'Gujarati'};
+
+const CKL = {
+  'dpdp':['Check privacy policy status with all major apps','Request data summary from organisations holding your data','Locate Grievance Officer contact for each company','Report data breach within 72 hours to Data Protection Board'],
+  'income-tax':['Compare old vs new tax regime for your income slab','Collect Form 16 from employer by June 15','Submit investment proofs before March 31','File ITR before July 31 — ₹5,000 penalty after'],
+  'labour-wage':['Verify salary is above state minimum wage','Confirm overtime is paid at 2x normal rate','Check bonus is paid by November 30','Report violations to Labour Commissioner in writing'],
+  'epf':['Check UAN is active on EPFO portal','Verify employer deposits PF by 15th every month','Nominate family members for pension (EPS)','Know withdrawal rights after leaving job'],
+  'sexual-harassment':['Confirm company has a valid Internal Complaints Committee (ICC)','File complaint in writing within 3 months of incident','Know your right to interim relief during inquiry','Inquiry must be completed by employer within 90 days'],
+  'rti':['Identify the Public Information Officer (PIO) of the department','File RTI with ₹10 fee (free for BPL card holders)','Track the mandatory 30-day response deadline','File First Appeal if not satisfied within 30 days'],
+  'consumer':['Collect all receipts, invoices and communication screenshots','File on consumer.gov.in (INGRAM portal)','Claim refund + compensation + legal costs together','Note: 2-year limitation period for filing complaint'],
+  'tenancy':['Ensure rental agreement is registered','Security deposit cannot exceed 2 months rent','File complaint with Rent Authority if deposit withheld','Eviction notice minimum period: 1 month'],
+  'default':['Read the full AI summary above carefully','Note all section numbers and penalty amounts','Check if any government registration is required','Contact DLSA (District Legal Services Authority) for free legal aid'],
+};
+
+const QA_SUGS = {
+  'dpdp':["What if a company refuses to delete my data?","Does DPDP apply to WhatsApp and Instagram?","How to file a complaint with the Data Protection Board?"],
+  'labour-wage':["What if employer refuses to pay minimum wage?","How is overtime calculated?","Where do I report unpaid wages?"],
+  'income-tax':["Old vs new regime — which is better for me?","How to claim HRA if paying rent?","What if I miss July 31 deadline?"],
+  'rti':["How do I file RTI online?","What information is exempt from RTI?","What if PIO doesn't respond in 30 days?"],
+  'tenancy':["Can landlord evict me without notice?","What if landlord refuses to return security deposit?","Do I need to register my rental agreement?"],
+  'crpc':["Can police arrest me without warrant?","What are my rights during police custody?","How to get bail in a non-bailable offence?"],
+  'consumer':["Can I get compensation beyond just a refund?","What is the time limit to file a consumer complaint?","Does this apply to services too, not just products?"],
+  'default':["What if I don't comply with this law?","Is there a government helpline for this?","Does this apply to both rural and urban India?"],
+};
+
+/* ── STATE ── */
+let activeProfile = 'all';
+let activeLaw = null;
+let activeLang = 'EN';
+
+/* ── INIT ── */
+document.addEventListener('DOMContentLoaded', () => {
+  renderPills();
+  renderChips();
+  renderDDItems('');
+  renderEgChips();
+  renderLaws('all');
+  document.getElementById('statCount').textContent = LAWS.length + '+';
+  // close dropdowns on outside click
+  document.addEventListener('click', e => {
+    if (!document.getElementById('searchWrap').contains(e.target)) closeSDD();
+    if (!document.getElementById('langWrap').contains(e.target)) closeLangMenu();
+  });
+  startReveal();
+});
+function startReveal() {
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add('vis'); io.unobserve(en.target); }
+  }), {threshold:.07});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+/* ── PROFILES ── */
+function renderPills() {
+  document.getElementById('pills').innerHTML = PROFILES.map(p =>
+    `<div class="pill${p.id==='all'?' active':''}" onclick="setProfile('${p.id}',this)">${p.label}</div>`
+  ).join('');
+}
+function setProfile(id, el) {
+  activeProfile = id;
+  document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderLaws(id, document.getElementById('sInput').value);
+}
+
+/* ── CHIPS ── */
+function renderChips() {
+  document.getElementById('chipsRow').innerHTML = CHIPS_DATA.map(c =>
+    `<div class="chip" onclick="chipSearch('${c.q}')">${c.l}</div>`
+  ).join('');
+}
+function chipSearch(q) {
+  document.getElementById('sInput').value = q;
+  document.getElementById('sClear').classList.add('show');
+  renderLaws(activeProfile, q); scrollToLaws(); closeSDD();
+}
+
+/* ── RENDER LAWS ── */
+function renderLaws(pid, sq = '') {
+  const raw = sq ?? '';
+  const q = normalizeQuery(raw);
+  let list = pid === 'all' ? [...LAWS] : LAWS.filter(l => l.profiles.includes(pid) || l.profiles.includes('all'));
+  if (q) list = list.filter(l =>
+    l.name.toLowerCase().includes(q) ||
+    l.desc.toLowerCase().includes(q) ||
+    (l.kw||[]).some(k => k.includes(q)) ||
+    l.tag.toLowerCase().includes(q)
+  );
+  const profile = PROFILES.find(p => p.id === pid);
+  document.getElementById('secTitle').textContent = q ? `Results for "${sq}"` : profile.title;
+  document.getElementById('secCount').textContent = list.length + ' laws';
+  if (!list.length) {
+    document.getElementById('lawGrid').innerHTML = `<div class="no-res"><strong>No results found</strong><p>Try a different keyword or use "Analyze my case" for AI help</p></div>`;
+    return [];
+  }
+  document.getElementById('lawGrid').innerHTML = list.map((law, i) => `
+    <div class="law-card reveal d${Math.min(i%6+1,6)}" onclick="openLaw('${law.id}')">
+      <div class="c-body">
+        <div class="law-tag ${law.tc}">${law.tag}</div>
+        <div class="law-name">${law.name}</div>
+        <div class="law-desc">${law.desc}</div>
+        <div class="law-footer">
+          <span class="law-min">${law.min}</span>
+          <div class="law-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  setTimeout(() => {
+    const io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add('vis'); io.unobserve(en.target); }
+    }), {threshold:.05});
+    document.querySelectorAll('.law-card.reveal:not(.vis)').forEach(el => io.observe(el));
+  }, 50);
+  return list;
+}
+
+/* ── SEARCH ── */
+function normalizeQuery(s) {
+  let q = (s ?? '').toString().trim();
+  if (!q) return '';
+  q = q.toLowerCase();
+  // Normalize common inputs like "Article No. 21" => "article 21"
+  q = q
+    .replace(/\barticle\s*(no\.?|number)\s*/g, 'article ')
+    .replace(/\barticle\s*/g, 'article ')
+    .replace(/\bsec\.?\s*(no\.?|number)?\s*/g, 'section ')
+    .replace(/\bsection\s*/g, 'section ')
+    .replace(/\s+/g, ' ');
+  return q;
+}
+function renderDDItems(q) {
+  const raw = q ?? '';
+  const nq = normalizeQuery(raw);
+  const matches = nq.trim()
+    ? LAWS.filter(l =>
+        l.name.toLowerCase().includes(nq) ||
+        l.desc.toLowerCase().includes(nq) ||
+        (l.kw||[]).some(k => k.includes(nq)) ||
+        l.tag.toLowerCase().includes(nq)
+      ).slice(0, 7)
+    : LAWS.slice(0, 6);
+  document.getElementById('ddLbl').textContent = raw.trim() ? `Matches for "${raw}"` : 'Popular laws';
+  document.getElementById('ddItems').innerHTML = matches.length
+    ? matches.map(l => `<div class="dd-row" onmousedown="openLaw('${l.id}')"><div class="dd-ic">⚖️</div><div class="dd-text"><strong>${l.name}</strong><span>${l.tag} · ${l.min}</span></div></div>`).join('')
+    : `<div style="padding:10px 14px;font-size:12.5px;color:var(--ink4)">No matches — try "Analyze my case" for AI advice</div>`;
+}
+function onSInput(v) { renderDDItems(v); openSDD(); document.getElementById('sClear').classList.toggle('show', v.length > 0); }
+function onSFocus() { renderDDItems(document.getElementById('sInput').value); openSDD(); }
+function openSDD() { document.getElementById('sDD').classList.add('open'); }
+function closeSDD() { document.getElementById('sDD').classList.remove('open'); }
+function clearSearch() {
+  document.getElementById('sInput').value = '';
+  document.getElementById('sClear').classList.remove('show');
+  renderLaws(activeProfile, ''); renderDDItems('');
+  document.getElementById('sInput').focus();
+}
+function doSearch() {
+  const raw = document.getElementById('sInput').value.trim();
+  closeSDD();
+  if (!raw) return;
+  const q = normalizeQuery(raw);
+  const exact = LAWS.find(l =>
+    l.name.toLowerCase().includes(q) ||
+    l.desc.toLowerCase().includes(q) ||
+    (l.kw||[]).some(k => k.includes(q)) ||
+    l.tag.toLowerCase().includes(q)
+  );
+  if (exact && q.length > 5) { openLaw(exact.id); return; }
+  const list = renderLaws(activeProfile, raw);
+  scrollToLaws();
+  if (!list.length) {
+    // If the law search can't find anything (common for "Article No" variations),
+    // route the input to AI case analyzer directly.
+    openCase();
+    document.getElementById('caseTA').value = raw;
+    setTimeout(() => analyzeCase(), 150);
+  }
+}
+
+/* ── LANGUAGE ── */
+function toggleLang(e) {
+  e.stopPropagation();
+  const menu = document.getElementById('langMenu');
+  const btn  = document.getElementById('langBtn');
+  const open = menu.classList.contains('open');
+  menu.classList.toggle('open', !open);
+  btn.classList.toggle('open', !open);
+}
+function closeLangMenu() {
+  document.getElementById('langMenu').classList.remove('open');
+  document.getElementById('langBtn').classList.remove('open');
+}
+function pickLang(code, el) {
+  activeLang = code;
+  document.querySelectorAll('.lang-opt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('langLabel').textContent = LANG_LABELS[code] || code;
+  closeLangMenu();
+  // sync sidebar pills
+  document.querySelectorAll('#lpills .lpill').forEach(p => p.classList.toggle('active', p.dataset.code === code));
+  // re-translate if results page open
+  if (activeLaw && document.getElementById('results').classList.contains('on')) {
+    document.getElementById('aiSummary').innerHTML = '<span class="cursor" style="color:var(--ink4);font-size:13px">Translating</span>';
+    genSummary(activeLaw);
+  }
+  toast('Language: ' + (LANG_NAMES[code] || code));
+}
+function sbLang(code, el) {
+  activeLang = code;
+  document.querySelectorAll('#lpills .lpill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('langLabel').textContent = LANG_LABELS[code] || code;
+  document.querySelectorAll('.lang-opt').forEach(o => o.classList.toggle('sel', o.dataset.code === code));
+  if (activeLaw) {
+    document.getElementById('aiSummary').innerHTML = '<span class="cursor" style="color:var(--ink4);font-size:13px">Translating</span>';
+    genSummary(activeLaw);
+  }
+}
+
+/* ── OPEN LAW ── */
+function openLaw(id) {
+  activeLaw = LAWS.find(l => l.id === id);
+  if (!activeLaw) return;
+  closeSDD();
+  runLoader(() => buildResults(activeLaw));
+}
+function runLoader(cb) {
+  const ov = document.getElementById('loading');
+  ov.classList.add('on');
+  const ids = ['ls1','ls2','ls3','ls4','ls5'];
+  ids.forEach(s => { document.getElementById(s).className = 'ls'; });
+  document.getElementById('ls1').classList.add('on');
+  let i = 0;
+  const iv = setInterval(() => {
+    if (i < ids.length - 1) {
+      document.getElementById(ids[i]).className = 'ls done';
+      i++;
+      document.getElementById(ids[i]).classList.add('on');
+    } else {
+      clearInterval(iv);
+      setTimeout(() => { ov.classList.remove('on'); cb(); }, 250);
+    }
+  }, 380);
+}
+async function buildResults(law) {
+  document.getElementById('rTag').textContent = law.tag;
+  document.getElementById('rTag').className = 'law-tag ' + law.tc;
+  document.getElementById('rMeta').textContent = law.min;
+  document.getElementById('rTitle').textContent = law.name;
+  const pLabel = PROFILES.find(p => p.id === activeProfile)?.label || '🌐 All Citizens';
+  document.getElementById('impactBadge').className = 'impact i-hi';
+  document.getElementById('impactBadge').textContent = '⚠ Relevant — ' + pLabel;
+  document.getElementById('homePage').style.display = 'none';
+  document.getElementById('results').classList.add('on');
+  document.getElementById('caseFab').style.display = 'none';
+  window.scrollTo({top:0,behavior:'instant'});
+  buildQF(law); buildRel(law); buildQASugs(law); buildCKL(law);
+  document.getElementById('aiSummary').innerHTML = '<span class="cursor" style="color:var(--ink4);font-size:13px">Generating summary</span>';
+  await genSummary(law);
+}
+
+/* ── AI SUMMARY ── */
+async function genSummary(law) {
+  const pLabel = PROFILES.find(p => p.id === activeProfile)?.label || 'all citizens';
+  const li = activeLang !== 'EN' ? `IMPORTANT: Respond entirely in ${LANG_NAMES[activeLang]} language. Every word.` : '';
+  const prompt = `You are Vakil, India's AI legal guide. Explain "${law.name}" (${law.tag}, ${law.year}) to a ${pLabel} in simple plain language. ${li}
+
+Output clean HTML ONLY — no markdown, no backticks, no preamble. Use EXACTLY this structure:
+
+<h3>What is this law?</h3>
+<p>[One paragraph explaining the law's purpose and year of enactment]</p>
+
+<h3>How it affects you as ${pLabel}</h3>
+<ul>
+<li>[Specific impact — mention actual section or article numbers]</li>
+<li>[Another specific impact]</li>
+<li>[Another specific impact]</li>
+</ul>
+
+<h3>Your key rights under this law</h3>
+<ul>
+<li>[Right 1 — cite article/section number]</li>
+<li>[Right 2]</li>
+<li>[Right 3]</li>
+</ul>
+
+<h3>Penalties & enforcement</h3>
+<div class="penalty-grid">
+<div class="pen-card"><div class="pen-amt">[Rupee amount or prison term]</div><div class="pen-for">[Violation description]</div></div>
+<div class="pen-card"><div class="pen-amt">[Rupee amount or prison term]</div><div class="pen-for">[Violation description]</div></div>
+</div>
+
+Be specific — real section numbers, actual penalty amounts in rupees, real deadlines. Plain friendly language. Max 350 words.`;
+  try {
+    const r = await fetch('http://localhost:8000/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: "You are Vakil, India's AI legal guide. Output clean HTML only — no markdown, no backticks, no preamble.",
+        messages: [{role:'user',content:prompt}]
+      })
+    });
+    const d = await r.json();
+    document.getElementById('aiSummary').innerHTML = d.content?.[0]?.text || fallbackHTML(law);
+  } catch(e) {
+    document.getElementById('aiSummary').innerHTML = fallbackHTML(law);
+  }
+}
+function fallbackHTML(law) {
+  return `<h3>What is this law?</h3><p>${law.desc}</p><p style="color:var(--ink4);font-size:12px;margin-top:12px;padding:10px;background:var(--amber-soft);border-radius:8px;border:1px solid var(--amber-rim)">⚠ Full AI analysis requires API access. Add your Claude API key to enable it.</p>`;
+}
+
+/* ── CHECKLIST ── */
+function buildCKL(law) {
+  const items = CKL[law.id] || CKL['default'];
+  document.getElementById('ckList').innerHTML = items.map((text, i) => `
+    <div class="ck${i===0?' done':''}" onclick="toggleCK(this)">
+      <div class="ck-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div><div class="ck-text">${text}</div><div class="ck-sub">${i===0?'Done ✓':'Action required'}</div></div>
+    </div>
+  `).join('');
+  updateProg();
+}
+function toggleCK(el) {
+  el.classList.toggle('done');
+  el.querySelector('.ck-sub').textContent = el.classList.contains('done') ? 'Done ✓' : 'Action required';
+  updateProg();
+}
+function updateProg() {
+  const all = document.querySelectorAll('.ck').length;
+  const done = document.querySelectorAll('.ck.done').length;
+  const pct = all ? Math.round(done/all*100) : 0;
+  document.getElementById('pLbl').textContent = `${done} of ${all} completed`;
+  document.getElementById('pPct').textContent = pct + '%';
+  document.getElementById('pFill').style.width = pct + '%';
+}
+
+/* ── QUICK FACTS ── */
+function buildQF(law) {
+  document.getElementById('qFacts').innerHTML = [
+    ['Year enacted', law.year],
+    ['Status', parseInt(law.year) >= 2020 ? '🟢 Recent / Active' : '🟢 Active'],
+    ['Ministry', law.min.split('·')[0].trim()],
+    ['Category', law.cat.charAt(0).toUpperCase() + law.cat.slice(1)],
+    ['Applies to', law.profiles.includes('all') ? 'All citizens' : law.profiles.map(p => PROFILES.find(pr=>pr.id===p)?.label.split(' ').slice(1).join(' ')||p).join(', ')],
+  ].map(([k,v]) => `<div class="qf-row"><span class="qf-k">${k}</span><span class="qf-v">${v}</span></div>`).join('');
+}
+
+/* ── QA ── */
+function buildQASugs(law) {
+  const sugs = QA_SUGS[law.id] || QA_SUGS['default'];
+  document.getElementById('qaSugs').innerHTML = sugs.map(s =>
+    `<div class="qa-sug" onclick="setQA('${s.replace(/'/g,"\\'")}')">→ ${s}</div>`
+  ).join('');
+}
+function setQA(q) { document.getElementById('qaInput').value = q; doQA(); }
+async function doQA() {
+  const q = document.getElementById('qaInput').value.trim();
+  if (!q || !activeLaw) return;
+  const el = document.getElementById('qaAns');
+  el.className = 'qa-ans show';
+  el.innerHTML = '<span class="cursor" style="color:var(--ink4);font-size:13px">Thinking</span>';
+  const li = activeLang !== 'EN' ? ` Respond in ${LANG_NAMES[activeLang]}.` : '';
+  try {
+    const r = await fetch('http://localhost:8000/api/chat', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:450,
+        system:`You are Vakil, India's AI legal guide. Answer in 2-4 plain sentences. No legalese, no markdown.${li}`,
+        messages:[{role:'user',content:`Law: ${activeLaw.name}\nQuestion: ${q}`}]})
+    });
+    const d = await r.json();
+    el.innerHTML = d.content?.[0]?.text || 'Could not answer. Please try again.';
+  } catch(e) { el.innerHTML = 'No internet connection. Please check and retry.'; }
+}
+
+/* ── RELATED ── */
+function buildRel(law) {
+  const rel = LAWS.filter(l => l.id !== law.id && (l.cat === law.cat || l.profiles.some(p => law.profiles.includes(p)))).slice(0, 4);
+  document.getElementById('relList').innerHTML = rel.map(l =>
+    `<div class="rel-item" onclick="openLaw('${l.id}')">${l.tag} — ${l.name}</div>`
+  ).join('');
+}
+
+/* ── CASE ANALYZER ── */
+function renderEgChips() {
+  document.getElementById('egChips').innerHTML = CASE_EGS.map(e =>
+    `<div class="eg-chip" onclick="document.getElementById('caseTA').value='${e.replace(/'/g,"\\'")}'">${e}</div>`
+  ).join('');
+}
+function openCase() {
+  document.getElementById('caseModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  document.getElementById('cResult').classList.remove('show');
+  document.getElementById('cResult').innerHTML = '';
+}
+function closeCase() {
+  document.getElementById('caseModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function analyzeCase() {
+  const sit = document.getElementById('caseTA').value.trim();
+  if (!sit) { toast('Please describe your situation first'); return; }
+  const btn = document.getElementById('cSubmit');
+  btn.disabled = true;
+  btn.innerHTML = '<div style="width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:inline-block;vertical-align:middle;margin-right:9px"></div>Analyzing…';
+  const li = activeLang !== 'EN' ? `Respond entirely in ${LANG_NAMES[activeLang]}.` : '';
+  const lawList = LAWS.map(l => `${l.id}|${l.name} (${l.tag})`).join('\n');
+
+  const prompt = `You are Vakil, India's expert AI legal advisor. A citizen describes their legal situation. Your job is to:
+1. Identify ALL applicable Indian laws, acts, and sections
+2. Explain exactly how each law protects or applies to them
+3. Give step-by-step actionable fight plan
+4. Tell them exactly where and how to file complaints
+
+${li}
+
+CITIZEN'S SITUATION:
+"${sit}"
+
+LAW DATABASE (use EXACT IDs for law-link buttons):
+${lawList}
+
+Output clean HTML ONLY — no markdown, no backticks. Structure EXACTLY as follows:
+
+<div class="cr-hd">⚖️ Legal Analysis of Your Case</div>
+
+<div class="cr-card">
+<h4>Your Legal Position</h4>
+<p>[3-4 sentences: Is this a strong case? What is the core legal violation? What remedies are available?]</p>
+</div>
+
+<div class="cr-card">
+<h4>Applicable Laws & Sections</h4>
+<ul>
+<li><strong>[Exact Law Name]</strong> — Section/Article [exact number]: [Precisely how this section applies to their situation. Quote the protection it gives.] <span class="law-link" onclick="closeCase();openLaw('[exact-id-from-db]')">Read full law →</span></li>
+</ul>
+</div>
+
+<div class="cr-card">
+<h4>Constitutional Rights That Protect You</h4>
+<ul>
+<li><strong>Article [number]</strong> ([name of right]): [How this fundamental right is violated or protects them]</li>
+</ul>
+</div>
+
+<div class="cr-card">
+<h4>Step-by-Step Fight Plan</h4>
+<div class="fight-step"><div class="fight-num">1</div><div class="fight-body"><strong>[Action title]</strong><span>[Detailed instruction — what to do, where to go, what documents to carry, deadline]</span></div></div>
+<div class="fight-step"><div class="fight-num">2</div><div class="fight-body"><strong>[Action title]</strong><span>[Detailed instruction]</span></div></div>
+<div class="fight-step"><div class="fight-num">3</div><div class="fight-body"><strong>[Action title]</strong><span>[Detailed instruction]</span></div></div>
+<div class="fight-step"><div class="fight-num">4</div><div class="fight-body"><strong>[Action title]</strong><span>[Detailed instruction]</span></div></div>
+</div>
+
+<div class="cr-card">
+<h4>Where to File — Authorities & Portals</h4>
+<ul>
+<li><strong>[Authority name]</strong>: [What to file, portal link if available, what relief you can get, timeline]</li>
+<li><strong>[Second authority if applicable]</strong>: [Details]</li>
+</ul>
+</div>
+
+<div class="cr-card">
+<h4>Evidence to Collect Right Now</h4>
+<ul>
+<li>[Document/evidence 1 — be specific about what format, where to get it]</li>
+<li>[Document/evidence 2]</li>
+<li>[Document/evidence 3]</li>
+</ul>
+</div>
+
+Be highly specific. Use real section numbers. Give exact portal URLs where available. The user is counting on this to fight their case.`;
+
+  const resultEl = document.getElementById('cResult');
+  resultEl.classList.add('show');
+  resultEl.innerHTML = '<div style="text-align:center;padding:28px;color:var(--ink4)"><span class="cursor">Analyzing your case</span><p style="font-size:12px;margin-top:8px">This may take 10–15 seconds…</p></div>';
+  try {
+    const r = await fetch('http://localhost:8000/api/chat', {
+      method: 'POST', headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        system: "You are Vakil, India's expert AI legal advisor. Output clean HTML only — no markdown, no backticks, no preamble. Follow the exact HTML structure. Be extremely specific with section numbers, portal URLs, and actionable steps. The user needs this to actually fight their case.",
+        messages: [{role:'user',content:prompt}]
+      })
+    });
+    const d = await r.json();
+    resultEl.innerHTML = d.content?.[0]?.text || '<p style="color:var(--red)">Could not analyze. Please try again.</p>';
+  } catch(e) {
+    resultEl.innerHTML = '<p style="color:var(--red);font-size:13px">⚠ No internet connection. Please check and try again.</p>';
+  }
+  btn.disabled = false;
+  btn.innerHTML = '⚖️ Analyze my case with AI';
+}
+
+/* ── SHARE ── */
+function shareLink() {
+  navigator.clipboard.writeText(location.href + '#' + (activeLaw?.id||''))
+    .then(() => toast('Link copied!')).catch(() => toast('Copy: ' + location.href));
+}
+function shareWA() { window.open('https://wa.me/?text=' + encodeURIComponent(`Check out ${activeLaw?.name} on Vakil — India's AI legal guide: ${location.href}`)); }
+function shareX()  { window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(`Just read about ${activeLaw?.name} on Vakil ⚖️ Know your rights!`)); }
+
+/* ── NAVIGATION ── */
+function showHome() {
+  document.getElementById('homePage').style.display = 'block';
+  document.getElementById('results').classList.remove('on');
+  document.getElementById('caseFab').style.display = 'flex';
+  activeLaw = null;
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.getElementById('navHome').classList.add('active');
+}
+function scrollToLaws() { document.getElementById('lawsWrap').scrollIntoView({behavior:'smooth',block:'start'}); }
+
+/* ── TOAST ── */
+function toast(msg, dur=2800) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), dur);
+}
+</script>
+</body>
+</html>
